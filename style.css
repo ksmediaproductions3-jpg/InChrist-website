@@ -36,6 +36,14 @@ header {
 }
 
 .logo {
+    .full-article img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 25px auto;
+    border-radius: 10px;
+    object-fit: contain;
+}
     font-family: 'Playfair Display', serif;
     font-size: 27px;
     font-weight: 700;
