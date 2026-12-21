@@ -10,9 +10,13 @@ function fetchBloggerFeed(label, callback) {
         script.remove();
     };
 
-    script.src =
-        `${BLOG_URL}/feeds/posts/default/-/${encodeURIComponent(label)}` +
-        `?alt=json-in-script&max-results=1&callback=${callbackName}`;
+   const feedPath = label
+    ? `/feeds/posts/default/-/${encodeURIComponent(label)}`
+    : `/feeds/posts/default`;
+
+script.src =
+    `${BLOG_URL}${feedPath}` +
+    `?alt=json-in-script&max-results=${maxResults}&callback=${callbackName}`;
 
     script.onerror = function () {
         delete window[callbackName];
@@ -23,10 +27,10 @@ function fetchBloggerFeed(label, callback) {
     document.body.appendChild(script);
 }
 
-function displayDaily(label, elementId, fallback) {
+function fetchBloggerFeed(label, callback, maxResults = 1) {
     const element = document.getElementById(elementId);
 
-    fetchBloggerFeed(label, function (posts) {
+    fetchBloggerFeed("", function (posts) {
         if (!posts.length) {
             element.textContent = fallback;
             return;
@@ -99,7 +103,7 @@ function loadArticles() {
 
             container.appendChild(card);
         });
-    });
+        }, 6);
 }
 
 displayDaily("Daily Verse", "verse", "Your daily Bible verse will appear here.");
