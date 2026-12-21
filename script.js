@@ -35,6 +35,26 @@ function cleanArticleHTML(html) {
 
     doc.querySelectorAll("script, object, embed, form").forEach(el => el.remove());
 
+    doc.querySelectorAll("img").forEach(img => {
+        const imageURL =
+            img.getAttribute("data-src") ||
+            img.getAttribute("data-original") ||
+            img.getAttribute("data-lazy-src") ||
+            img.getAttribute("src");
+
+        if (imageURL) {
+            img.setAttribute(
+                "src",
+                imageURL.startsWith("//") ? "https:" + imageURL : imageURL
+            );
+        }
+
+        img.removeAttribute("srcset");
+        img.removeAttribute("loading");
+        img.loading = "eager";
+        img.style.display = "block";
+    });
+
     doc.querySelectorAll("*").forEach(el => {
         [...el.attributes].forEach(attr => {
             if (
