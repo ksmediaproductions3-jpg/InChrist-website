@@ -1,0 +1,342 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+:root {
+    --navy: #101d36;
+    --gold: #c6a66b;
+    --white: #ffffff;
+    --cream: #f7f5ef;
+    --text: #273348;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--white);
+}
+
+/* HEADER */
+
+header {
+    height: 85px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.logo span {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--gold);
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 600px;
+    padding: 100px 10%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 80% 30%, #344765, transparent 40%),
+        linear-gradient(120deg, #101d36, #192c4c);
+    color: white;
+}
+
+.hero-content {
+    max-width: 650px;
+    z-index: 2;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(45px, 6vw, 75px);
+    line-height: 1.15;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--gold);
+    font-style: italic;
+}
+
+.hero-content > p:not(.eyebrow) {
+    max-width: 500px;
+    line-height: 1.9;
+    font-size: 15px;
+    color: #d4dce8;
+}
+
+.button {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 16px 25px;
+    background: var(--gold);
+    color: var(--navy);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.button:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+.hero-verse {
+    position: absolute;
+    bottom: 45px;
+    right: 10%;
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    color: #e9dfce;
+}
+
+.hero-verse small {
+    display: block;
+    margin-top: 10px;
+    color: var(--gold);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* DAILY WORD */
+
+.daily {
+    padding: 100px 8%;
+    background: var(--cream);
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 4vw, 48px);
+    color: var(--navy);
+    margin-bottom: 40px;
+}
+
+.daily-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.daily-card {
+    padding: 35px 28px;
+    min-height: 230px;
+    background: white;
+    border-top: 3px solid var(--gold);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.03);
+}
+
+.daily-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--navy);
+    margin-bottom: 20px;
+}
+
+.daily-card div {
+    font-size: 13px;
+    line-height: 1.9;
+    color: #697485;
+}
+
+/* TEACHINGS */
+
+.teachings {
+    padding: 100px 8%;
+    text-align: center;
+}
+
+.article-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 25px;
+}
+
+.article-card {
+    padding: 28px;
+    text-align: left;
+    background: var(--cream);
+    border-bottom: 2px solid var(--gold);
+    transition: 0.3s;
+}
+
+.article-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+}
+
+.article-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    color: var(--navy);
+    margin-bottom: 15px;
+}
+
+.article-card p {
+    font-size: 12px;
+    line-height: 1.8;
+    color: #697485;
+}
+
+.article-card a {
+    display: inline-block;
+    margin-top: 20px;
+    color: #a17d42;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* ABOUT */
+
+.about {
+    padding: 100px 12%;
+    background: var(--navy);
+    color: white;
+    text-align: center;
+}
+
+.about h2 {
+    color: white;
+}
+
+.about > p:last-child {
+    max-width: 650px;
+    margin: auto;
+    line-height: 2;
+    color: #d4dce8;
+    font-size: 14px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 55px 20px;
+    background: #0a1427;
+    color: white;
+    text-align: center;
+}
+
+footer h2 {
+    color: white;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+footer p {
+    font-size: 12px;
+    color: #c4cbd5;
+    margin: 12px 0;
+}
+
+footer small {
+    color: var(--gold);
+    letter-spacing: 2px;
+    font-size: 10px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    header {
+        height: auto;
+        padding: 22px 6%;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        gap: 17px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    .hero {
+        min-height: 550px;
+        padding: 80px 7%;
+    }
+
+    .hero-verse {
+        position: static;
+        margin-top: 65px;
+        font-size: 14px;
+    }
+
+    .daily,
+    .teachings {
+        padding: 75px 7%;
+    }
+
+    .daily-grid,
+    .article-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .daily-card {
+        min-height: 190px;
+    }
+
+    .about {
+        padding: 75px 8%;
+    }
+}
