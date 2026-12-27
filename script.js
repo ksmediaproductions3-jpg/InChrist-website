@@ -124,8 +124,9 @@ function displayDaily(label, elementId, fallback) {
 }
 
 // Load latest articles
-function loadArticles() {
+    function loadArticles() {
     const container = document.getElementById("articles");
+    const categoryContainer = document.getElementById("article-categories");
 
     fetchBloggerFeed("", posts => {
         if (!posts.length) {
@@ -134,13 +135,69 @@ function loadArticles() {
         }
 
         container.replaceChildren();
+        categoryContainer.replaceChildren();
 
+        // Collect existing Blogger labels
+        const categories = new Set();
+
+        posts.forEach(post => {
+            (post.category || []).forEach(category => {
+                const label = category.term;
+
+                if (
+                    label &&
+                    !["Daily Verse", "Daily Prayer", "Daily Encouragement"].includes(label)
+                ) {
+                    categories.add(label);
+                }
+            });
+        });
+
+        // Create category buttons
+        function createCategoryButton(name) {
+            const button = document.createElement("button");
+            button.textContent = name;
+            button.className = "category-button";
+
+            button.addEventListener("click", () => {
+                document.querySelectorAll(".category-button")
+                    .forEach(btn => btn.classList.remove("active"));
+
+                button.classList.add("active");
+
+                document.querySelectorAll(".article-card")
+                    .forEach(card => {
+                        const labels = card.dataset.categories.split("|");
+
+                        card.style.display =
+                            name === "All" || labels.includes(name)
+                                ? ""
+                                : "none";
+                    });
+            });
+
+            categoryContainer.appendChild(button);
+        }
+
+        createCategoryButton("All");
+
+        [...categories].sort().forEach(createCategoryButton);
+
+        categoryContainer.querySelector(".category-button")
+            .classList.add("active");
+
+        // Display article cards
         posts.forEach(post => {
             const title = post.title?.$t || "Untitled";
             const content = post.content?.$t || post.summary?.$t || "";
 
+            const labels = (post.category || [])
+                .map(category => category.term)
+                .filter(Boolean);
+
             const card = document.createElement("div");
             card.className = "article-card";
+            card.dataset.categories = labels.join("|");
 
             const heading = document.createElement("h3");
             heading.textContent = title;
@@ -163,12 +220,6 @@ function loadArticles() {
             card.append(heading, description, button);
             container.appendChild(card);
         });
-    }, 6);
+
+    }, 50);
 }
-
-// Start website content
-displayDaily("Daily Verse", "verse", "Your daily Bible verse will appear here.");
-displayDaily("Daily Prayer", "prayer", "Your daily prayer will appear here.");
-displayDaily("Daily Encouragement", "encouragement", "Your daily encouragement will appear here.");
-
-loadArticles();
