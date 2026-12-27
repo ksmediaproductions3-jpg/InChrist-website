@@ -456,3 +456,30 @@ footer small {
         font-size: 16px;
     }
 }
+/* ARTICLE CATEGORIES */
+
+.category-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 30px 0;
+}
+
+.category-button {
+    padding: 10px 20px;
+    border: 1px solid #c6a66b;
+    background: transparent;
+    color: #101d36;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.category-button:hover,
+.category-button.active {
+    background: #101d36;
+    color: #fff;
+    border-color: #101d36;
+}
