@@ -11,125 +11,170 @@
 <meta name="description" content="Christ-centred Bible teachings, a daily verse, prayer and encouragement.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Lora:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#14233f;--gold:#d2ad68;--paper:#fff;--mist:#eef1f6;--ink:#293247}
+:root{--navy:#14233f;--gold:#d2ad68;--mist:#eef1f6;--ink:#293247}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font:17px/1.7 "Source Sans 3",sans-serif;color:var(--ink);background:var(--paper)}
-h1,h2,h3{font-family:Lora,serif;line-height:1.25;color:var(--navy)}
-h2{font-size:2rem;margin-bottom:1.5rem}
+body{font:17px/1.7 "Source Sans 3",sans-serif;color:var(--ink);background:#fff;overflow-wrap:anywhere}
+h1,h2,h3{font-family:Lora,serif;line-height:1.25;color:var(--navy);margin-bottom:18px}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+:focus-visible{outline:3px solid var(--gold)}
 .wrap{max-width:1080px;margin:auto;padding:0 22px}
-header{background:var(--navy);color:#fff}
-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-top:18px;padding-bottom:18px}
-nav a{text-decoration:none;margin-right:18px}
-.logo{font:600 1.5rem Lora,serif;color:var(--gold)}
-.hero{padding-top:80px;padding-bottom:90px}
-.hero h1{color:#fff;font-size:clamp(2.4rem,6vw,4rem);max-width:14em}
-.hero p{max-width:34em;margin:20px 0 30px;color:#dbe2ee}
-.btn{display:inline-block;background:var(--gold);color:var(--navy);border:0;border-radius:4px;padding:11px 22px;font:600 1rem "Source Sans 3",sans-serif;text-decoration:none;cursor:pointer}
-section{padding:70px 0;scroll-margin-top:10px}
+.read{max-width:780px}
+nav{background:var(--navy);color:#fff;padding:14px;text-align:center}
+nav a{display:inline-block;margin:0 9px;text-decoration:none}
+section,.view{padding-top:50px;padding-bottom:50px;scroll-margin-top:10px}
 .alt{background:var(--mist)}
+.intro{text-align:center}
+.intro h1{font-size:clamp(3rem,10vw,5rem);margin-bottom:0}
+.intro h2{font-size:clamp(1.6rem,6vw,2.6rem)}
+.photo{width:min(620px,100%);border-radius:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px}
-.card{background:#fff;padding:26px;border:1px solid #dde2ea;border-top:3px solid var(--gold);border-radius:6px}
-.card h3{margin-bottom:12px}
-.card p{margin-bottom:16px;overflow-wrap:anywhere}
-#filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
-#filters button{background:#fff;border:1px solid var(--navy);color:var(--navy);border-radius:20px;padding:5px 16px;cursor:pointer;font:inherit}
-#filters button[aria-pressed=true]{background:var(--navy);color:#fff}
-dialog{width:min(800px,94vw);max-height:90vh;margin:auto;border:0;border-radius:8px;padding:28px;color:var(--ink)}
-dialog::backdrop{background:rgba(10,18,35,.85)}
-dialog h2{margin:16px 0}
-#body img,#body iframe{max-width:100%;height:auto}
-#body iframe{width:100%;aspect-ratio:16/9}
-#body{overflow-wrap:anywhere}
-.photo{width:220px;height:220px;border-radius:50%;object-fit:cover}
-.about{display:flex;flex-wrap:wrap;gap:40px;align-items:center}
-.about>div{flex:1 1 320px;min-width:0}
-#bio{overflow-wrap:anywhere}
-#bio p,#bio h1,#bio h2,#bio h3,#bio blockquote,#bio ul{margin-bottom:14px}
-#bio ul,#bio blockquote{padding-left:22px}
-footer{background:var(--navy);color:#dbe2ee;text-align:center;padding:40px 22px}
+.card{background:#fff;padding:24px;border:1px solid #dde2ea;border-top:3px solid var(--gold);border-radius:6px}
+.btn,.chip{display:inline-block;background:var(--gold);color:var(--navy);border:0;border-radius:4px;padding:9px 20px;font:600 1rem "Source Sans 3",sans-serif;text-decoration:none;cursor:pointer}
+.chip{background:#fff;border:1px solid var(--navy);border-radius:20px;margin:0 8px 10px 0}
+.content>*,.content p,.content div{margin-bottom:12px}
+.content img,.content iframe{max-width:100%;height:auto}
+.content iframe{width:100%;aspect-ratio:16/9}
+.content table{max-width:100%}
+.content ul,.content ol,.content blockquote{padding-left:24px}
+.thumb{width:100%;aspect-ratio:16/9;object-fit:contain;background:var(--mist);margin-bottom:14px}
+.content img{display:block;margin:20px auto}
+#drive{width:100%;height:420px;border:1px solid #dde2ea;margin-top:16px}
+footer{background:var(--navy);color:#dbe2ee;text-align:center;padding:36px 22px}
 </style>
 </head>
 <body>
-<header>
-  <nav class="wrap" aria-label="Main">
-    <a class="logo" href="#top">✦ InChrist</a>
-    <div><a href="#daily">Daily Word</a><a href="#teachings">Teachings</a><a href="#books">Books</a><a href="#app">App</a><a href="#about">About</a><a href="#contact">Contact</a></div>
-  </nav>
-  <div class="wrap hero" id="top">
-    <h1>Discover who you are in Christ.</h1>
-    <p>“As He is, so are we in this world.” 1 John 4:17 (NKJV)</p>
-    <a class="btn" href="#teachings">Read the teachings</a>
-  </div>
-</header>
+<nav aria-label="Main"><a href="#home">Home</a><a href="#posts">Posts</a><a href="#testimony">Testimony</a><a href="#vision">Vision</a><a href="#contact">Contact</a><a href="#books">Books</a><a href="#app">App</a></nav>
 <main>
-  <section id="daily" class="alt"><div class="wrap">
-    <h2>Today with the Word</h2>
-    <div class="grid">
-      <div class="card"><h3>Verse</h3><p id="verse"></p></div>
-      <div class="card"><h3>Prayer</h3><p id="prayer"></p></div>
-      <div class="card"><h3>Encouragement</h3><p id="encouragement"></p></div>
-    </div>
-  </div></section>
-  <section id="teachings"><div class="wrap">
-    <h2>Teachings</h2>
-    <div id="filters"></div>
-    <div id="articles" class="grid"><p>Loading articles…</p></div>
-    <p style="margin-top:30px"><a class="btn" href="https://inchristsudhakar.blogspot.com/" target="_blank" rel="noopener">View all articles</a></p>
-  </div></section>
-  <section id="books" class="alt"><div class="wrap">
-    <h2>Books</h2>
-    <p>Free to read and share, in English and Telugu. ఇంగ్లీష్ మరియు తెలుగు పుస్తకాలు.</p>
-    <p style="margin-top:20px"><a class="btn" href="https://drive.google.com/drive/folders/14ZzG8JVaBXNQJhqWa_ngLYEMjuoVmfve" target="_blank" rel="noopener">Download books</a></p>
-  </div></section>
-  <section id="app"><div class="wrap">
-    <h2>The InChrist app</h2>
-    <p style="max-width:38em">New posts with notifications, offline reading, favourites and my books. No ads and no sign-up. For Android 7.0 or newer.</p>
-    <p style="margin-top:20px"><a class="btn" href="https://github.com/ksmediaproductions3-jpg/blog-app/releases/latest/download/InChrist.apk">Download for Android</a> &nbsp; <a href="https://inchristsudhakar.blogspot.com/p/app_01456323808.html" target="_blank" rel="noopener">How to install</a></p>
-  </div></section>
-  <section id="about" class="alt"><div class="wrap about">
+<div id="home">
+  <div class="wrap view intro">
+    <h1>Welcome</h1>
+    <h2>InChristSudhakar</h2>
     <img class="photo" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgxIgj1L0yZI1GriuOoMqYfeiiAL0g3ufRTLXrMjXP4mc7E8PsgV1hj2SXXZd1K4L-6EfSbYXqPSW54cequR2g09G9nlgGHQPs3TgQ-FiXEzY_GLurRWBorli4_4FAPqmZAjy15USV3I5W1hIEpFp3QLOjrzUbL6UWQQ1T5YkN_4Kc/s1600/1000006808.webp" alt="Sudhakar">
-    <div>
-      <h2>Hi, I’m Sudhakar</h2>
-      <div id="bio"><p><a href="https://inchristsudhakar.blogspot.com/p/about.html" target="_blank" rel="noopener">Read my testimony</a></p></div>
-    </div>
-  </div></section>
-  <section id="contact"><div class="wrap">
-    <h2>Contact</h2>
-    <p>Have a testimony or a prayer request? I’d love to hear from you.</p>
-    <p style="margin-top:20px"><a class="btn" href="mailto:sudhakarkotha65@gmail.com">Email me</a> &nbsp; <a href="https://www.instagram.com/inchristsudhakar" target="_blank" rel="noopener">Instagram @inchristsudhakar</a></p>
-  </div></section>
+    <p>“As He is, so are we in this world.” 1 John 4:17 (NKJV)</p>
+  </div>
+  <section class="alt"><div class="wrap"><h2>My favourite posts</h2><div class="grid" id="favs">Loading…</div></div></section>
+  <section id="posts"><div class="wrap"><h2>Latest posts</h2><div class="grid" id="latest">Loading…</div><p><br><button class="btn" id="more" hidden>Show more</button></p></div></section>
+  <section class="alt"><div class="wrap"><h2>Labels</h2><div id="labels"></div></div></section>
+  <section id="contact"><div class="wrap"><h2>Contact</h2><p>Have a testimony or a prayer request? I’d love to hear from you.</p><p><a class="btn" href="mailto:sudhakarkotha65@gmail.com">Email me</a> &nbsp; <a href="https://www.instagram.com/inchristsudhakar">Instagram @inchristsudhakar</a></p></div></section>
+  <section id="books" class="alt"><div class="wrap"><h2>Books</h2><p>Free to read and share, in English and Telugu.</p><iframe id="drive" title="My books" src="https://drive.google.com/embeddedfolderview?id=14ZzG8JVaBXNQJhqWa_ngLYEMjuoVmfve#list"></iframe></div></section>
+  <section id="app"><div class="wrap"><h2>The InChrist app</h2><p>New posts, offline reading and my books. For Android 7.0 or newer.</p><p><a class="btn" href="https://github.com/ksmediaproductions3-jpg/blog-app/releases/latest/download/InChrist.apk">Download for Android</a> &nbsp; <a href="#install">How to install</a></p></div></section>
+  <section class="alt"><div class="wrap"><h2>Today with the Word</h2><div class="grid">
+    <div class="card"><h3>Verse</h3><p id="verse"></p></div>
+    <div class="card"><h3>Prayer</h3><p id="prayer"></p></div>
+    <div class="card"><h3>Encouragement</h3><p id="encouragement"></p></div>
+  </div></div></section>
+</div>
+<div id="view" class="wrap read view" hidden></div>
 </main>
-<footer>
-  <p>Christ in you, the hope of glory. Colossians 1:27</p>
-  <p><small>Daily and banner Scripture taken from the New King James Version®. Copyright © 1982 by Thomas Nelson. Used by permission. All rights reserved.</small></p>
-  <p>© <span id="year"></span> InChrist</p>
-</footer>
-<dialog id="reader">
-  <button class="btn" id="close">Close</button>
-  <h2 id="title"></h2>
-  <div id="body"></div>
-</dialog>
+<footer><p>Christ in you, the hope of glory. Colossians 1:27</p><p><small>Daily and banner Scripture taken from the New King James Version®. Copyright © 1982 by Thomas Nelson. Used by permission. All rights reserved.</small></p><p>© <span id="year"></span> InChrist</p></footer>
 <script>
 const BLOG = "https://inchristsudhakar.blogspot.com";
 const $ = id => document.getElementById(id);
+const make = (tag, text = "", cls = "") => Object.assign(document.createElement(tag), { textContent: text, className: cls });
 const parse = html => new DOMParser().parseFromString(html, "text/html");
-const textOf = post => parse((post.content || post.summary || {}).$t || "").body.textContent.trim();
-const labelsOf = post => (post.category || []).map(c => c.term);
-const make = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
+const labelsOf = p => (p.category || []).map(c => c.term);
+const idOf = p => p.id.$t.split("-").pop();
+const clean = u => u.replace(/^http:/, "https:").split(/[?#]/)[0];
+let posts = null, pages = null, shown = 6;
 
-function feed(label, max, done) {
-  const name = "cb" + Math.random().toString(36).slice(2);
-  const s = document.createElement("script");
-  const finish = entries => { clearTimeout(timer); window[name] = () => {}; s.remove(); done(entries); };
-  const timer = setTimeout(() => finish(null), 10000);
-  window[name] = data => finish(data.feed.entry || []);
-  s.onerror = () => finish(null);
-  s.src = BLOG + "/feeds/posts/default" + (label ? "/-/" + encodeURIComponent(label) : "") +
-    "?alt=json-in-script&max-results=" + max + "&callback=" + name;
+function feed(kind, done) {
+  const name = "cb_" + kind, s = document.createElement("script");
+  window[name] = d => done(d.feed.entry || []);
+  s.onerror = () => done(false);
+  s.src = BLOG + "/feeds/" + kind + "/default?alt=json-in-script&max-results=150&callback=" + name;
   document.body.append(s);
+}
+
+// Makes sure every picture has a working address
+function fixImage(img) {
+  let src = img.getAttribute("data-src") || img.getAttribute("data-original") || img.getAttribute("data-lazy-src") || img.getAttribute("src");
+  if (!src) return img.remove();
+  if (src.startsWith("//")) src = "https:" + src;
+  img.setAttribute("src", src.replace(/^http:/, "https:"));
+  ["srcset", "loading", "class"].forEach(a => img.removeAttribute(a));
+  img.setAttribute("referrerpolicy", "no-referrer");
+}
+
+// First picture of a post, for its card
+function thumb(p) {
+  const img = parse(p.content.$t).querySelector("img") || (p.media$thumbnail && Object.assign(new Image(), { src: p.media$thumbnail.url.replace(/\/s72[^\/]*\//, "/s600/") }));
+  if (!img) return "";
+  fixImage(img);
+  img.className = "thumb";
+  img.alt = "";
+  return img;
+}
+
+function card(p) {
+  const c = make("article", "", "card"), a = make("a", "Read article", "btn");
+  a.href = "#post-" + idOf(p);
+  c.append(thumb(p), make("h3", p.title.$t || "Untitled"), make("p", parse(p.content.$t).body.textContent.trim().slice(0, 140) + "…"), a);
+  return c;
+}
+
+function content(entry) {
+  const doc = parse(entry.content.$t);
+  doc.querySelectorAll("script,style,object,embed,form").forEach(e => e.remove());
+  doc.querySelectorAll("*").forEach(e => [...e.attributes].forEach(a => {
+    if (a.name.startsWith("on") || ["style", "target", "srcdoc", "width", "height"].includes(a.name) || /^\s*javascript:/i.test(a.value)) e.removeAttribute(a.name);
+  }));
+  // Links to your own blog open inside this website
+  doc.querySelectorAll("a[href]").forEach(a => {
+    if (a.querySelector("img")) return a.replaceWith(...a.childNodes);
+    const url = clean(a.getAttribute("href"));
+    const post = (posts || []).find(p => (p.link || []).some(l => l.rel === "alternate" && clean(l.href) === url));
+    if (post) a.href = "#post-" + idOf(post);
+    else if (url.includes("/p/about")) a.href = "#testimony";
+    else if (url.includes("/p/contact")) a.href = "#contact";
+    else if (url.includes("/p/books")) a.href = "#books";
+  });
+  doc.querySelectorAll("img").forEach(fixImage);
+  const div = make("div", "", "content");
+  div.innerHTML = doc.body.innerHTML;
+  return div;
+}
+
+function lists() {
+  if (!posts) { ["favs", "latest"].forEach(id => $(id).textContent = posts === false ? "Couldn’t load. Please refresh." : "Loading…"); return; }
+  const favs = posts.filter(p => labelsOf(p).some(l => /^favou?rite$/i.test(l)));
+  $("favs").replaceChildren(...favs.slice(0, 6).map(card));
+  if (!favs.length) $("favs").textContent = "Coming soon.";
+  $("latest").replaceChildren(...posts.slice(0, shown).map(card));
+  $("more").hidden = shown >= posts.length;
+  $("labels").replaceChildren(...[...new Set(posts.flatMap(labelsOf))].sort().map(l => {
+    const a = make("a", l, "chip");
+    a.href = "#label-" + encodeURIComponent(l);
+    return a;
+  }));
+}
+
+function route() {
+  const hash = location.hash.slice(1);
+  const isView = /^(post-|label-|testimony$|vision$|install$)/.test(hash);
+  $("home").hidden = isView;
+  $("view").hidden = !isView;
+  if (!isView) { $(hash)?.scrollIntoView(); return; }
+  const back = make("a", "← Back to home", "chip");
+  back.href = "#home";
+  const nodes = [back];
+  const add = (title, ...rest) => nodes.push(make("h1", title), ...rest);
+  const wait = list => make("p", list === false ? "Couldn’t load. Please refresh." : "Loading…");
+  if (hash === "vision") {
+    add("My vision", make("p", "Coming soon.")); // Vision text goes here
+  } else if (hash === "testimony" || hash === "install") {
+    const word = hash === "testimony" ? "about" : "app";
+    const page = pages && pages.find(p => p.title.$t.trim().toLowerCase() === word);
+    add(hash === "testimony" ? "My testimony" : "Install the app", page ? content(page) : wait(pages));
+  } else if (hash.startsWith("post-")) {
+    const p = posts && posts.find(p => idOf(p) === hash.slice(5));
+    if (p) add(p.title.$t, content(p)); else nodes.push(posts ? make("p", "Post not found.") : wait(posts));
+  } else {
+    const label = decodeURIComponent(hash.slice(6)), grid = make("div", "", "grid");
+    grid.append(...(posts || []).filter(p => labelsOf(p).includes(label)).map(card));
+    add(label, posts ? grid : wait(posts));
+  }
+  $("view").replaceChildren(...nodes);
+  scrollTo(0, 0);
 }
 
 // Daily word: changes by itself each day. Edit these lines any time.
@@ -145,59 +190,13 @@ const DAILY = [
 const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
 ["verse", "prayer", "encouragement"].forEach((id, i) => $(id).textContent = DAILY[day % DAILY.length][i]);
 
-function open(post) {
-  const doc = parse((post.content || post.summary || {}).$t || "");
-  doc.querySelectorAll("script,style,object,embed,form").forEach(e => e.remove());
-  doc.querySelectorAll("*").forEach(e => [...e.attributes].forEach(a => {
-    if (a.name.startsWith("on") || a.name === "style" || /^\s*javascript:/i.test(a.value)) e.removeAttribute(a.name);
-  }));
-  $("title").textContent = post.title.$t;
-  $("body").innerHTML = doc.body.innerHTML;
-  $("reader").showModal();
-}
-$("close").onclick = () => $("reader").close();
-$("reader").onclose = () => $("body").replaceChildren();
 
-feed("", 50, all => {
-  const posts = (all || []).filter(p => !labelsOf(p).some(l => l.startsWith("Daily ")));
-  if (!posts.length) {
-    $("articles").textContent = all ? "New teachings are coming soon." : "Couldn’t load articles. Please refresh.";
-    return;
-  }
-  $("articles").replaceChildren();
-  const cards = posts.map(post => {
-    const card = make("article", "");
-    card.className = "card";
-    const button = make("button", "Read article");
-    button.className = "btn";
-    button.onclick = () => open(post);
-    card.append(make("h3", post.title.$t || "Untitled"), make("p", textOf(post).slice(0, 150) + "…"), button);
-    $("articles").append(card);
-    return [card, labelsOf(post)];
-  });
-  ["All", ...new Set(posts.flatMap(labelsOf))].forEach((name, i) => {
-    const b = make("button", name);
-    b.setAttribute("aria-pressed", i === 0);
-    b.onclick = () => {
-      [...$("filters").children].forEach(x => x.setAttribute("aria-pressed", x === b));
-      cards.forEach(([card, labels]) => card.hidden = i > 0 && !labels.includes(name));
-    };
-    $("filters").append(b);
-  });
-});
-// About: shows your full Blogger About page
-window.showAbout = data => {
-  const page = (data.feed.entry || []).find(p => p.title.$t.trim() === "About");
-  if (!page) return;
-  const doc = parse(page.content.$t);
-  doc.querySelectorAll("script,style,img,iframe,object,embed,form").forEach(e => e.remove());
-  doc.querySelectorAll("*").forEach(e => [...e.attributes].forEach(a => {
-    if (a.name !== "href" || /^\s*javascript:/i.test(a.value)) e.removeAttribute(a.name);
-  }));
-  $("bio").innerHTML = doc.body.innerHTML;
-};
-document.body.append(Object.assign(document.createElement("script"), { src: BLOG + "/feeds/pages/default?alt=json-in-script&callback=showAbout" }));
+$("more").onclick = () => { shown += 6; lists(); };
 $("year").textContent = new Date().getFullYear();
+addEventListener("hashchange", route);
+route();
+feed("posts", d => { posts = d; lists(); route(); });
+feed("pages", d => { pages = d; if (/^#(testimony|install)$/.test(location.hash)) route(); });
 </script>
 </body>
 </html>
