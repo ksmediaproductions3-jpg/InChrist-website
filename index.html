@@ -9,55 +9,77 @@
 <meta property="og:image" content="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgxIgj1L0yZI1GriuOoMqYfeiiAL0g3ufRTLXrMjXP4mc7E8PsgV1hj2SXXZd1K4L-6EfSbYXqPSW54cequR2g09G9nlgGHQPs3TgQ-FiXEzY_GLurRWBorli4_4FAPqmZAjy15USV3I5W1hIEpFp3QLOjrzUbL6UWQQ1T5YkN_4Kc/s1600/1000006808.webp">
 <title>InChrist | Rooted in Him</title>
 <meta name="description" content="Christ-centred Bible teachings, a daily verse, prayer and encouragement.">
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Lora:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#14233f;--gold:#d2ad68;--mist:#eef1f6;--ink:#293247}
+:root{--navy:#101c3d;--deep:#080f24;--gold:#e2b65c;--sky:#e9eefb;--ink:#27314a}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font:17px/1.7 "Source Sans 3",sans-serif;color:var(--ink);background:#fff;overflow-wrap:anywhere}
-h1,h2,h3{font-family:Lora,serif;line-height:1.25;color:var(--navy);margin-bottom:18px}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{font:18px/1.7 "Source Sans 3",sans-serif;color:var(--ink);background:#fff;overflow-wrap:anywhere}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.15;color:var(--navy);margin-bottom:18px}
+h2{font-size:2.5rem}h3{font-size:1.55rem}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--gold)}
-.wrap{max-width:1080px;margin:auto;padding:0 22px}
-.read{max-width:780px}
-nav{background:var(--navy);color:#fff;padding:14px;text-align:center}
-nav a{display:inline-block;margin:0 9px;text-decoration:none}
-section,.view{padding-top:50px;padding-bottom:50px;scroll-margin-top:10px}
-.alt{background:var(--mist)}
-.intro{text-align:center}
-.intro{padding-top:90px;padding-bottom:90px}
-.intro h1{font-size:clamp(2.4rem,8vw,4.5rem)}
-.intro h2{font-size:clamp(1.6rem,6vw,2.6rem)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px}
-.card{background:#fff;padding:24px;border:1px solid #dde2ea;border-top:3px solid var(--gold);border-radius:6px}
-.btn,.chip{display:inline-block;background:var(--gold);color:var(--navy);border:0;border-radius:4px;padding:9px 20px;font:600 1rem "Source Sans 3",sans-serif;text-decoration:none;cursor:pointer}
-.chip{background:#fff;border:1px solid var(--navy);border-radius:20px;margin:0 8px 10px 0}
-.content>*,.content p,.content div{margin-bottom:12px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1120px;margin:auto;padding:0 22px}
+.read{max-width:800px}
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;padding:12px;text-align:center;border-bottom:2px solid var(--gold)}
+nav a{display:inline-block;margin:0 10px;text-decoration:none}
+nav a:hover{color:var(--gold)}
+nav .brand{font:700 1.6rem "Cormorant Garamond",serif;color:var(--gold)}
+.intro{text-align:center;color:#fff;padding:110px 22px 170px;background:radial-gradient(ellipse at 50% 115%,#ffd98a 0,#c9824a 18%,#4a3f7a 45%,transparent 72%),linear-gradient(var(--deep),#1d2d63)}
+.intro h1{color:#fff;font-size:clamp(3rem,9vw,6rem)}
+.intro h2{color:#ffe2a6;font-style:italic;font-size:clamp(1.8rem,5vw,3rem);margin-bottom:4px}
+.intro .btn{margin:28px 6px 0}
+section,.view{padding-top:70px;padding-bottom:70px;scroll-margin-top:60px}
+section>.wrap>h2{text-align:center}
+section>.wrap>h2::after{content:"";display:block;width:70px;height:3px;background:var(--gold);margin:12px auto 14px}
+.alt{background:var(--sky)}
+.daily{padding-top:0;margin-top:-100px}
+.daily h2{color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:26px}
+.card{display:flex;flex-direction:column;align-items:flex-start;background:#fff;padding:26px;border-radius:16px;box-shadow:0 14px 34px rgba(16,28,61,.14)}
+.card p{margin-bottom:18px}
+.card .btn{margin-top:auto}
+.daily .card{border-top:5px solid var(--gold)}
+.daily .card:first-child{background:var(--navy);color:#fff}
+.daily .card:first-child h3{color:var(--gold)}
+.daily .card p{font:600 1.4rem/1.45 "Cormorant Garamond",serif;margin:0}
+.thumb{width:calc(100% + 52px);margin:-26px -26px 20px;aspect-ratio:16/9;object-fit:cover;border-radius:16px 16px 0 0}
+.btn,.chip{display:inline-block;background:var(--gold);color:var(--deep);border:0;border-radius:30px;padding:10px 24px;font:600 1rem "Source Sans 3",sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.ghost{background:transparent;color:#fff;border:1px solid #fff}
+.chip{background:#fff;border:1px solid var(--navy);margin:0 8px 10px 0}
+.chip:hover{background:var(--navy);color:#fff}
+#labels,#contact .wrap,#books .wrap,#app .wrap{text-align:center}
+#app{background:linear-gradient(120deg,var(--deep),#24386f);color:#fff}
+#app h2{color:#fff}
+#search{display:block;width:100%;max-width:480px;margin:0 auto 30px;padding:12px 20px;font:inherit;border:1px solid #9aa5c4;border-radius:30px}
+.content>*,.content p,.content div{margin-bottom:14px}
 .content img,.content iframe{max-width:100%;height:auto}
+.content img{display:block;margin:22px auto;border-radius:12px}
 .content iframe{width:100%;aspect-ratio:16/9}
 .content table{max-width:100%}
 .content ul,.content ol,.content blockquote{padding-left:24px}
-.thumb{width:100%;aspect-ratio:16/9;object-fit:contain;background:var(--mist);margin-bottom:14px}
-.content img{display:block;margin:20px auto}
-#search{width:100%;max-width:460px;padding:10px 14px;margin-bottom:22px;font:inherit;border:1px solid var(--navy);border-radius:6px}
-#drive{width:100%;height:420px;border:1px solid #dde2ea;margin-top:16px}
-footer{background:var(--navy);color:#dbe2ee;text-align:center;padding:36px 22px}
+#drive{width:100%;height:420px;border:1px solid #dde2ea;border-radius:12px;margin-top:16px}
+footer{background:var(--deep);color:#dbe2ee;text-align:center;padding:46px 22px;border-top:3px solid var(--gold)}
 </style>
 </head>
 <body>
-<nav aria-label="Main"><a href="#home">Home</a><a href="#posts">Posts</a><a href="#testimony">Testimony</a><a href="#vision">Vision</a><a href="#contact">Contact</a><a href="#books">Books</a><a href="#app">App</a></nav>
+<nav aria-label="Main"><a class="brand" href="#home">✦ InChrist</a><a href="#home">Home</a><a href="#posts">Posts</a><a href="#testimony">Testimony</a><a href="#vision">Vision</a><a href="#contact">Contact</a><a href="#books">Books</a><a href="#app">App</a></nav>
 <main>
 <div id="home">
-  <div class="wrap view intro">
+  <header class="intro">
     <h1>Welcome to InChrist</h1>
     <h2>“As He is, so are we in this world.”</h2>
     <p>1 John 4:17 (NKJV)</p>
-  </div>
-  <section class="alt"><div class="wrap"><h2>Today with the Word</h2><div class="grid">
+    <a class="btn" href="#posts">Read the posts</a><a class="btn ghost" href="#testimony">My testimony</a>
+  </header>
+  <section class="daily"><div class="wrap"><h2>Today with the Word</h2><div class="grid">
     <div class="card"><h3>Verse</h3><p id="verse"></p></div>
     <div class="card"><h3>Prayer</h3><p id="prayer"></p></div>
     <div class="card"><h3>Encouragement</h3><p id="encouragement"></p></div>
   </div></div></section>
-  <section><div class="wrap"><h2>My favourite posts</h2><div class="grid" id="favs">Loading…</div></div></section>
+  <section class="alt"><div class="wrap"><h2>My favourite posts</h2><div class="grid" id="favs">Loading…</div></div></section>
   <section id="posts"><div class="wrap"><h2>Latest posts</h2><input id="search" type="search" placeholder="Search posts (healing, love, righteousness)" aria-label="Search posts"><div class="grid" id="latest">Loading…</div><p><br><button class="btn" id="more" hidden>Show more</button></p></div></section>
   <section class="alt"><div class="wrap"><h2>Labels</h2><div id="labels"></div></div></section>
   <section id="contact"><div class="wrap"><h2>Contact</h2><p>Have a testimony or a prayer request? I’d love to hear from you.</p><p><a class="btn" href="mailto:sudhakarkotha65@gmail.com">Email me</a> &nbsp; <a href="https://www.instagram.com/inchristsudhakar">Instagram @inchristsudhakar</a></p></div></section>
