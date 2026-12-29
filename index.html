@@ -200,7 +200,26 @@ function route() {
       const pray = make("a", "Send a prayer request", "chip");
       pray.href = "mailto:sudhakarkotha65@gmail.com?subject=" + encodeURIComponent("Prayer request") + "&body=" + encodeURIComponent("I was reading: " + p.title.$t + "\n\nPlease pray with me for: ");
       pray.style.marginLeft = "10px";
-      add(p.title.$t, content(p), share, pray);
+      const body = content(p);
+      let size = 18;
+      const sizeBtn = (text, step) => {
+        const b = make("button", text, "chip");
+        b.onclick = () => { size = Math.min(28, Math.max(16, size + step)); body.style.fontSize = size + "px"; };
+        return b;
+      };
+      const tools = make("div");
+      tools.append(sizeBtn("A− Smaller text", -2), sizeBtn("A+ Bigger text", 2));
+      add(p.title.$t, tools, body, share, pray);
+      const mine = labelsOf(p);
+      const score = o => labelsOf(o).filter(l => mine.includes(l) && !/^favou?rite$/i.test(l)).length;
+      const related = posts.filter(o => o !== p && score(o)).sort((a, b) => score(b) - score(a)).slice(0, 3);
+      if (related.length) {
+        const grid = make("div", "", "grid");
+        grid.append(...related.map(card));
+        const title = make("h2", "Related posts");
+        title.style.marginTop = "50px";
+        nodes.push(title, grid);
+      }
     } else nodes.push(posts ? make("p", "Post not found.") : wait(posts));
   } else {
     const label = decodeURIComponent(hash.slice(6)), grid = make("div", "", "grid");
