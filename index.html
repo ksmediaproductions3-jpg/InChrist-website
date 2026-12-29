@@ -3,6 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✝️</text></svg>">
+<meta property="og:title" content="InChrist | Rooted in Him">
+<meta property="og:description" content="Teachings, books and the InChrist app by Sudhakar.">
+<meta property="og:image" content="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgxIgj1L0yZI1GriuOoMqYfeiiAL0g3ufRTLXrMjXP4mc7E8PsgV1hj2SXXZd1K4L-6EfSbYXqPSW54cequR2g09G9nlgGHQPs3TgQ-FiXEzY_GLurRWBorli4_4FAPqmZAjy15USV3I5W1hIEpFp3QLOjrzUbL6UWQQ1T5YkN_4Kc/s1600/1000006808.webp">
 <title>InChrist | Rooted in Him</title>
 <meta name="description" content="Christ-centred Bible teachings, a daily verse, prayer and encouragement.">
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Lora:wght@500;600&display=swap" rel="stylesheet">
@@ -39,6 +43,12 @@ dialog h2{margin:16px 0}
 #body img,#body iframe{max-width:100%;height:auto}
 #body iframe{width:100%;aspect-ratio:16/9}
 #body{overflow-wrap:anywhere}
+.photo{width:220px;height:220px;border-radius:50%;object-fit:cover}
+.about{display:flex;flex-wrap:wrap;gap:40px;align-items:center}
+.about>div{flex:1 1 320px;min-width:0}
+#bio{overflow-wrap:anywhere}
+#bio p,#bio h1,#bio h2,#bio h3,#bio blockquote,#bio ul{margin-bottom:14px}
+#bio ul,#bio blockquote{padding-left:22px}
 footer{background:var(--navy);color:#dbe2ee;text-align:center;padding:40px 22px}
 </style>
 </head>
@@ -46,11 +56,11 @@ footer{background:var(--navy);color:#dbe2ee;text-align:center;padding:40px 22px}
 <header>
   <nav class="wrap" aria-label="Main">
     <a class="logo" href="#top">✦ InChrist</a>
-    <div><a href="#daily">Daily Word</a><a href="#teachings">Teachings</a><a href="#about">About</a></div>
+    <div><a href="#daily">Daily Word</a><a href="#teachings">Teachings</a><a href="#books">Books</a><a href="#app">App</a><a href="#about">About</a><a href="#contact">Contact</a></div>
   </nav>
   <div class="wrap hero" id="top">
     <h1>Discover who you are in Christ.</h1>
-    <p>“As he is, so are we in this world.” 1 John 4:17</p>
+    <p>“As He is, so are we in this world.” 1 John 4:17 (NKJV)</p>
     <a class="btn" href="#teachings">Read the teachings</a>
   </div>
 </header>
@@ -58,9 +68,9 @@ footer{background:var(--navy);color:#dbe2ee;text-align:center;padding:40px 22px}
   <section id="daily" class="alt"><div class="wrap">
     <h2>Today with the Word</h2>
     <div class="grid">
-      <div class="card"><h3>Verse</h3><p id="verse">Loading…</p></div>
-      <div class="card"><h3>Prayer</h3><p id="prayer">Loading…</p></div>
-      <div class="card"><h3>Encouragement</h3><p id="encouragement">Loading…</p></div>
+      <div class="card"><h3>Verse</h3><p id="verse"></p></div>
+      <div class="card"><h3>Prayer</h3><p id="prayer"></p></div>
+      <div class="card"><h3>Encouragement</h3><p id="encouragement"></p></div>
     </div>
   </div></section>
   <section id="teachings"><div class="wrap">
@@ -69,13 +79,32 @@ footer{background:var(--navy);color:#dbe2ee;text-align:center;padding:40px 22px}
     <div id="articles" class="grid"><p>Loading articles…</p></div>
     <p style="margin-top:30px"><a class="btn" href="https://inchristsudhakar.blogspot.com/" target="_blank" rel="noopener">View all articles</a></p>
   </div></section>
-  <section id="about" class="alt"><div class="wrap">
-    <h2>Knowing Him, living from Him</h2>
-    <p style="max-width:38em">InChrist is a place for Christ-centred Bible teaching, spiritual growth and encouragement. Discover who you are in Jesus and learn to live from the reality of His finished work.</p>
+  <section id="books" class="alt"><div class="wrap">
+    <h2>Books</h2>
+    <p>Free to read and share, in English and Telugu. ఇంగ్లీష్ మరియు తెలుగు పుస్తకాలు.</p>
+    <p style="margin-top:20px"><a class="btn" href="https://drive.google.com/drive/folders/14ZzG8JVaBXNQJhqWa_ngLYEMjuoVmfve" target="_blank" rel="noopener">Download books</a></p>
+  </div></section>
+  <section id="app"><div class="wrap">
+    <h2>The InChrist app</h2>
+    <p style="max-width:38em">New posts with notifications, offline reading, favourites and my books. No ads and no sign-up. For Android 7.0 or newer.</p>
+    <p style="margin-top:20px"><a class="btn" href="https://github.com/ksmediaproductions3-jpg/blog-app/releases/latest/download/InChrist.apk">Download for Android</a> &nbsp; <a href="https://inchristsudhakar.blogspot.com/p/app_01456323808.html" target="_blank" rel="noopener">How to install</a></p>
+  </div></section>
+  <section id="about" class="alt"><div class="wrap about">
+    <img class="photo" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgxIgj1L0yZI1GriuOoMqYfeiiAL0g3ufRTLXrMjXP4mc7E8PsgV1hj2SXXZd1K4L-6EfSbYXqPSW54cequR2g09G9nlgGHQPs3TgQ-FiXEzY_GLurRWBorli4_4FAPqmZAjy15USV3I5W1hIEpFp3QLOjrzUbL6UWQQ1T5YkN_4Kc/s1600/1000006808.webp" alt="Sudhakar">
+    <div>
+      <h2>Hi, I’m Sudhakar</h2>
+      <div id="bio"><p><a href="https://inchristsudhakar.blogspot.com/p/about.html" target="_blank" rel="noopener">Read my testimony</a></p></div>
+    </div>
+  </div></section>
+  <section id="contact"><div class="wrap">
+    <h2>Contact</h2>
+    <p>Have a testimony or a prayer request? I’d love to hear from you.</p>
+    <p style="margin-top:20px"><a class="btn" href="mailto:sudhakarkotha65@gmail.com">Email me</a> &nbsp; <a href="https://www.instagram.com/inchristsudhakar" target="_blank" rel="noopener">Instagram @inchristsudhakar</a></p>
   </div></section>
 </main>
 <footer>
   <p>Christ in you, the hope of glory. Colossians 1:27</p>
+  <p><small>Daily and banner Scripture taken from the New King James Version®. Copyright © 1982 by Thomas Nelson. Used by permission. All rights reserved.</small></p>
   <p>© <span id="year"></span> InChrist</p>
 </footer>
 <dialog id="reader">
@@ -103,10 +132,18 @@ function feed(label, max, done) {
   document.body.append(s);
 }
 
-[["Daily Verse", "verse"], ["Daily Prayer", "prayer"], ["Daily Encouragement", "encouragement"]]
-.forEach(([label, id]) => feed(label, 1, posts => {
-  $(id).textContent = !posts ? "Couldn’t load. Please refresh." : posts[0] ? textOf(posts[0]) : "Coming soon.";
-}));
+// Daily word: changes by itself each day. Edit these lines any time.
+const DAILY = [
+["“…as He is, so are we in this world.” 1 John 4:17 (NKJV)","Father, thank You that I am in Christ. Help me live from that today. Amen.","You don’t have to earn today what Jesus has already given you."],
+["“There is therefore now no condemnation to those who are in Christ Jesus…” Romans 8:1 (NKJV)","Father, I receive Your forgiveness and come to You without fear. Amen.","Your past doesn’t name you. You are in Christ."],
+["“…And by His stripes we are healed.” Isaiah 53:5 (NKJV)","Lord Jesus, I trust Your finished work over my body and mind. Amen.","Bring your need to Him. He cares about all of you."],
+["“Therefore, if anyone is in Christ, he is a new creation…” 2 Corinthians 5:17 (NKJV)","Father, renew my mind to see myself as You see me. Amen.","You are new. Let your thoughts catch up with that truth."],
+["“The LORD is my shepherd; I shall not want.” Psalm 23:1 (NKJV)","Shepherd, lead me today. I rest in Your care. Amen.","You are not walking into today alone."],
+["“I can do all things through Christ who strengthens me.” Philippians 4:13 (NKJV)","Lord, be my strength in all that today brings. Amen.","His strength is enough for the next step."],
+["“We love Him because He first loved us.” 1 John 4:19 (NKJV)","Father, let Your love fill my heart and reach others through me. Amen.","You are loved first, before you do anything."]
+];
+const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
+["verse", "prayer", "encouragement"].forEach((id, i) => $(id).textContent = DAILY[day % DAILY.length][i]);
 
 function open(post) {
   const doc = parse((post.content || post.summary || {}).$t || "");
@@ -148,6 +185,18 @@ feed("", 50, all => {
     $("filters").append(b);
   });
 });
+// About: shows your full Blogger About page
+window.showAbout = data => {
+  const page = (data.feed.entry || []).find(p => p.title.$t.trim() === "About");
+  if (!page) return;
+  const doc = parse(page.content.$t);
+  doc.querySelectorAll("script,style,img,iframe,object,embed,form").forEach(e => e.remove());
+  doc.querySelectorAll("*").forEach(e => [...e.attributes].forEach(a => {
+    if (a.name !== "href" || /^\s*javascript:/i.test(a.value)) e.removeAttribute(a.name);
+  }));
+  $("bio").innerHTML = doc.body.innerHTML;
+};
+document.body.append(Object.assign(document.createElement("script"), { src: BLOG + "/feeds/pages/default?alt=json-in-script&callback=showAbout" }));
 $("year").textContent = new Date().getFullYear();
 </script>
 </body>
