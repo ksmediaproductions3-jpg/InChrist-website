@@ -1,152 +1,154 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>InChrist | Rooted in Him</title>
-
-    <meta name="description" content="Discover biblical teachings, daily encouragement, prayer and your identity in Christ.">
-
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InChrist | Rooted in Him</title>
+<meta name="description" content="Christ-centred Bible teachings, a daily verse, prayer and encouragement.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Lora:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#14233f;--gold:#d2ad68;--paper:#fff;--mist:#eef1f6;--ink:#293247}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:17px/1.7 "Source Sans 3",sans-serif;color:var(--ink);background:var(--paper)}
+h1,h2,h3{font-family:Lora,serif;line-height:1.25;color:var(--navy)}
+h2{font-size:2rem;margin-bottom:1.5rem}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1080px;margin:auto;padding:0 22px}
+header{background:var(--navy);color:#fff}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-top:18px;padding-bottom:18px}
+nav a{text-decoration:none;margin-right:18px}
+.logo{font:600 1.5rem Lora,serif;color:var(--gold)}
+.hero{padding-top:80px;padding-bottom:90px}
+.hero h1{color:#fff;font-size:clamp(2.4rem,6vw,4rem);max-width:14em}
+.hero p{max-width:34em;margin:20px 0 30px;color:#dbe2ee}
+.btn{display:inline-block;background:var(--gold);color:var(--navy);border:0;border-radius:4px;padding:11px 22px;font:600 1rem "Source Sans 3",sans-serif;text-decoration:none;cursor:pointer}
+section{padding:70px 0;scroll-margin-top:10px}
+.alt{background:var(--mist)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px}
+.card{background:#fff;padding:26px;border:1px solid #dde2ea;border-top:3px solid var(--gold);border-radius:6px}
+.card h3{margin-bottom:12px}
+.card p{margin-bottom:16px;overflow-wrap:anywhere}
+#filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+#filters button{background:#fff;border:1px solid var(--navy);color:var(--navy);border-radius:20px;padding:5px 16px;cursor:pointer;font:inherit}
+#filters button[aria-pressed=true]{background:var(--navy);color:#fff}
+dialog{width:min(800px,94vw);max-height:90vh;margin:auto;border:0;border-radius:8px;padding:28px;color:var(--ink)}
+dialog::backdrop{background:rgba(10,18,35,.85)}
+dialog h2{margin:16px 0}
+#body img,#body iframe{max-width:100%;height:auto}
+#body iframe{width:100%;aspect-ratio:16/9}
+#body{overflow-wrap:anywhere}
+footer{background:var(--navy);color:#dbe2ee;text-align:center;padding:40px 22px}
+</style>
 </head>
-
 <body>
-
 <header>
-    <div class="logo">
-        ✦ InChrist
-        <span>ROOTED IN HIM</span>
-    </div>
-
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#teachings">Teachings</a>
-        <a href="#daily">Daily Word</a>
-        <a href="#about">About</a>
-        <a href="https://inchristsudhakar.blogspot.com/" target="_blank">Blog ↗</a>
-    </nav>
+  <nav class="wrap" aria-label="Main">
+    <a class="logo" href="#top">✦ InChrist</a>
+    <div><a href="#daily">Daily Word</a><a href="#teachings">Teachings</a><a href="#about">About</a></div>
+  </nav>
+  <div class="wrap hero" id="top">
+    <h1>Discover who you are in Christ.</h1>
+    <p>“As he is, so are we in this world.” 1 John 4:17</p>
+    <a class="btn" href="#teachings">Read the teachings</a>
+  </div>
 </header>
-
-<section class="hero" id="home">
-
-    <div class="hero-content">
-
-        <p class="eyebrow">A LIFE ROOTED IN CHRIST</p>
-
-        <h1>
-            Discover who you are
-            <span>in Christ.</span>
-        </h1>
-
-        <p>
-            Explore biblical teachings, discover your identity
-            in Christ and experience the reality of His finished work.
-        </p>
-
-        <a href="#teachings" class="button">EXPLORE TEACHINGS</a>
-
+<main>
+  <section id="daily" class="alt"><div class="wrap">
+    <h2>Today with the Word</h2>
+    <div class="grid">
+      <div class="card"><h3>Verse</h3><p id="verse">Loading…</p></div>
+      <div class="card"><h3>Prayer</h3><p id="prayer">Loading…</p></div>
+      <div class="card"><h3>Encouragement</h3><p id="encouragement">Loading…</p></div>
     </div>
-
-    <div class="hero-verse">
-        "As He is, so are we in this world."
-        <small>1 JOHN 4:17</small>
-    </div>
-
-</section>
-
-<section class="daily" id="daily">
-
-    <p class="eyebrow">PAUSE · RECEIVE · RESPOND</p>
-
-    <h2>Your Daily Moment<br>With the Word.</h2>
-
-    <div class="daily-grid">
-
-        <div class="daily-card">
-            <h3>Today's Verse</h3>
-            <div id="verse">
-                Loading today's verse...
-            </div>
-        </div>
-
-        <div class="daily-card">
-            <h3>Today's Prayer</h3>
-            <div id="prayer">
-                Loading today's prayer...
-            </div>
-        </div>
-
-        <div class="daily-card">
-            <h3>Today's Encouragement</h3>
-            <div id="encouragement">
-                Loading encouragement...
-            </div>
-        </div>
-
-    </div>
-
-</section>
-
-<section class="teachings" id="teachings">
-
-    <p class="eyebrow">GROW IN THE WORD</p>
-
-    <h2>Explore Our Teachings</h2>
-
-    <div id="articles" class="article-grid">
-        Loading latest articles...
-    </div>
-
-    <a href="https://inchristsudhakar.blogspot.com/"
-       target="_blank"
-       class="button">
-       VIEW ALL ARTICLES
-    </a>
-
-</section>
-
-<section class="about" id="about">
-
-    <p class="eyebrow">WELCOME TO INCHRIST</p>
-
-    <h2>Knowing Him.<br>Living From Him.</h2>
-
-    <p>
-        InChrist is a place for Christ-centred biblical teachings,
-        spiritual growth and encouragement.
-
-        Discover who you are in Jesus and learn to live
-        from the reality of His finished work.
-    </p>
-
-</section>
-
-<div id="article-modal" class="article-modal">
-    <div class="article-reader">
-        <button id="close-article" class="close-article">
-            ✕ Close
-        </button>
-
-        <div id="article-content">
-            Loading article...
-        </div>
-    </div>
-</div><footer>
-
-    <h2>✦ InChrist</h2>
-
-    <p>Christ in you, the hope of glory.</p>
-
-    <small>COLOSSIANS 1:27</small>
-
-    <p>
-        © 2026 InChrist. All rights reserved.
-    </p>
-
+  </div></section>
+  <section id="teachings"><div class="wrap">
+    <h2>Teachings</h2>
+    <div id="filters"></div>
+    <div id="articles" class="grid"><p>Loading articles…</p></div>
+    <p style="margin-top:30px"><a class="btn" href="https://inchristsudhakar.blogspot.com/" target="_blank" rel="noopener">View all articles</a></p>
+  </div></section>
+  <section id="about" class="alt"><div class="wrap">
+    <h2>Knowing Him, living from Him</h2>
+    <p style="max-width:38em">InChrist is a place for Christ-centred Bible teaching, spiritual growth and encouragement. Discover who you are in Jesus and learn to live from the reality of His finished work.</p>
+  </div></section>
+</main>
+<footer>
+  <p>Christ in you, the hope of glory. Colossians 1:27</p>
+  <p>© <span id="year"></span> InChrist</p>
 </footer>
+<dialog id="reader">
+  <button class="btn" id="close">Close</button>
+  <h2 id="title"></h2>
+  <div id="body"></div>
+</dialog>
+<script>
+const BLOG = "https://inchristsudhakar.blogspot.com";
+const $ = id => document.getElementById(id);
+const parse = html => new DOMParser().parseFromString(html, "text/html");
+const textOf = post => parse((post.content || post.summary || {}).$t || "").body.textContent.trim();
+const labelsOf = post => (post.category || []).map(c => c.term);
+const make = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
 
-<script src="script.js"></script>
+function feed(label, max, done) {
+  const name = "cb" + Math.random().toString(36).slice(2);
+  const s = document.createElement("script");
+  const finish = entries => { clearTimeout(timer); window[name] = () => {}; s.remove(); done(entries); };
+  const timer = setTimeout(() => finish(null), 10000);
+  window[name] = data => finish(data.feed.entry || []);
+  s.onerror = () => finish(null);
+  s.src = BLOG + "/feeds/posts/default" + (label ? "/-/" + encodeURIComponent(label) : "") +
+    "?alt=json-in-script&max-results=" + max + "&callback=" + name;
+  document.body.append(s);
+}
 
+[["Daily Verse", "verse"], ["Daily Prayer", "prayer"], ["Daily Encouragement", "encouragement"]]
+.forEach(([label, id]) => feed(label, 1, posts => {
+  $(id).textContent = !posts ? "Couldn’t load. Please refresh." : posts[0] ? textOf(posts[0]) : "Coming soon.";
+}));
+
+function open(post) {
+  const doc = parse((post.content || post.summary || {}).$t || "");
+  doc.querySelectorAll("script,style,object,embed,form").forEach(e => e.remove());
+  doc.querySelectorAll("*").forEach(e => [...e.attributes].forEach(a => {
+    if (a.name.startsWith("on") || a.name === "style" || /^\s*javascript:/i.test(a.value)) e.removeAttribute(a.name);
+  }));
+  $("title").textContent = post.title.$t;
+  $("body").innerHTML = doc.body.innerHTML;
+  $("reader").showModal();
+}
+$("close").onclick = () => $("reader").close();
+$("reader").onclose = () => $("body").replaceChildren();
+
+feed("", 50, all => {
+  const posts = (all || []).filter(p => !labelsOf(p).some(l => l.startsWith("Daily ")));
+  if (!posts.length) {
+    $("articles").textContent = all ? "New teachings are coming soon." : "Couldn’t load articles. Please refresh.";
+    return;
+  }
+  $("articles").replaceChildren();
+  const cards = posts.map(post => {
+    const card = make("article", "");
+    card.className = "card";
+    const button = make("button", "Read article");
+    button.className = "btn";
+    button.onclick = () => open(post);
+    card.append(make("h3", post.title.$t || "Untitled"), make("p", textOf(post).slice(0, 150) + "…"), button);
+    $("articles").append(card);
+    return [card, labelsOf(post)];
+  });
+  ["All", ...new Set(posts.flatMap(labelsOf))].forEach((name, i) => {
+    const b = make("button", name);
+    b.setAttribute("aria-pressed", i === 0);
+    b.onclick = () => {
+      [...$("filters").children].forEach(x => x.setAttribute("aria-pressed", x === b));
+      cards.forEach(([card, labels]) => card.hidden = i > 0 && !labels.includes(name));
+    };
+    $("filters").append(b);
+  });
+});
+$("year").textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
