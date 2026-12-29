@@ -176,6 +176,7 @@ function lists() {
 }
 
 function route() {
+  window.speechSynthesis?.cancel();
   const hash = location.hash.slice(1);
   const isView = /^(post-|label-|testimony$|vision$|install$)/.test(hash);
   $("home").hidden = isView;
@@ -209,6 +210,24 @@ function route() {
       };
       const tools = make("div");
       tools.append(sizeBtn("A− Smaller text", -2), sizeBtn("A+ Bigger text", 2));
+      if ("speechSynthesis" in window) {
+        const listen = make("button", "▶ Listen", "btn");
+        listen.onclick = () => {
+          if (listen.textContent !== "▶ Listen") { speechSynthesis.cancel(); listen.textContent = "▶ Listen"; return; }
+          speechSynthesis.cancel();
+          // Short pieces, because some phones stop during long readings
+          const text = p.title.$t + ". " + [...body.querySelectorAll("p,div,li,br,h2,h3,blockquote")].reduce((d, e) => (e.append(" "), d), body).textContent;
+          const parts = text.replace(/\s+/g, " ").match(/.{1,180}(\s|$)|\S+/g) || [];
+          parts.forEach((part, i) => {
+            const u = new SpeechSynthesisUtterance(part);
+            u.lang = "en-IN";
+            if (i === parts.length - 1) u.onend = () => listen.textContent = "▶ Listen";
+            speechSynthesis.speak(u);
+          });
+          listen.textContent = "■ Stop";
+        };
+        tools.prepend(listen, " ");
+      }
       add(p.title.$t, tools, body, share, pray);
       const mine = labelsOf(p);
       const score = o => labelsOf(o).filter(l => mine.includes(l) && !/^favou?rite$/i.test(l)).length;
@@ -238,6 +257,7 @@ $("search").oninput = lists;
 $("more").onclick = () => { shown += 6; lists(); };
 $("year").textContent = new Date().getFullYear();
 addEventListener("hashchange", route);
+addEventListener("pagehide", () => window.speechSynthesis?.cancel());
 route();
 feed("posts", d => { posts = d; lists(); route(); });
 feed("pages", d => { pages = d; if (/^#(testimony|install)$/.test(location.hash)) route(); });
