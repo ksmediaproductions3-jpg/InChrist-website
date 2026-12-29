@@ -38,6 +38,7 @@ section,.view{padding-top:50px;padding-bottom:50px;scroll-margin-top:10px}
 .content ul,.content ol,.content blockquote{padding-left:24px}
 .thumb{width:100%;aspect-ratio:16/9;object-fit:contain;background:var(--mist);margin-bottom:14px}
 .content img{display:block;margin:20px auto}
+#search{width:100%;max-width:460px;padding:10px 14px;margin-bottom:22px;font:inherit;border:1px solid var(--navy);border-radius:6px}
 #drive{width:100%;height:420px;border:1px solid #dde2ea;margin-top:16px}
 footer{background:var(--navy);color:#dbe2ee;text-align:center;padding:36px 22px}
 </style>
@@ -57,7 +58,7 @@ footer{background:var(--navy);color:#dbe2ee;text-align:center;padding:36px 22px}
     <div class="card"><h3>Encouragement</h3><p id="encouragement"></p></div>
   </div></div></section>
   <section><div class="wrap"><h2>My favourite posts</h2><div class="grid" id="favs">Loading…</div></div></section>
-  <section id="posts"><div class="wrap"><h2>Latest posts</h2><div class="grid" id="latest">Loading…</div><p><br><button class="btn" id="more" hidden>Show more</button></p></div></section>
+  <section id="posts"><div class="wrap"><h2>Latest posts</h2><input id="search" type="search" placeholder="Search posts (healing, love, righteousness)" aria-label="Search posts"><div class="grid" id="latest">Loading…</div><p><br><button class="btn" id="more" hidden>Show more</button></p></div></section>
   <section class="alt"><div class="wrap"><h2>Labels</h2><div id="labels"></div></div></section>
   <section id="contact"><div class="wrap"><h2>Contact</h2><p>Have a testimony or a prayer request? I’d love to hear from you.</p><p><a class="btn" href="mailto:sudhakarkotha65@gmail.com">Email me</a> &nbsp; <a href="https://www.instagram.com/inchristsudhakar">Instagram @inchristsudhakar</a></p></div></section>
   <section id="books" class="alt"><div class="wrap"><h2>Books</h2><p>Free to read and share, in English and Telugu.</p><iframe id="drive" title="My books" src="https://drive.google.com/embeddedfolderview?id=14ZzG8JVaBXNQJhqWa_ngLYEMjuoVmfve#list"></iframe></div></section>
@@ -138,8 +139,11 @@ function lists() {
   const favs = posts.filter(p => labelsOf(p).some(l => /^favou?rite$/i.test(l)));
   $("favs").replaceChildren(...favs.slice(0, 6).map(card));
   if (!favs.length) $("favs").textContent = "Coming soon.";
-  $("latest").replaceChildren(...posts.slice(0, shown).map(card));
-  $("more").hidden = shown >= posts.length;
+  const q = $("search").value.trim().toLowerCase();
+  const found = q ? posts.filter(p => (p.title.$t + " " + parse(p.content.$t).body.textContent + " " + labelsOf(p).join(" ")).toLowerCase().includes(q)) : posts.slice(0, shown);
+  $("latest").replaceChildren(...found.map(card));
+  if (!found.length) $("latest").textContent = "No posts found. Try another word.";
+  $("more").hidden = !!q || shown >= posts.length;
   $("labels").replaceChildren(...[...new Set(posts.flatMap(labelsOf))].sort().map(l => {
     const a = make("a", l, "chip");
     a.href = "#label-" + encodeURIComponent(l);
@@ -166,7 +170,11 @@ function route() {
     add(hash === "testimony" ? "My testimony" : "Install the app", page ? content(page) : wait(pages));
   } else if (hash.startsWith("post-")) {
     const p = posts && posts.find(p => idOf(p) === hash.slice(5));
-    if (p) add(p.title.$t, content(p)); else nodes.push(posts ? make("p", "Post not found.") : wait(posts));
+    if (p) {
+      const share = make("a", "Share on WhatsApp", "btn");
+      share.href = "https://wa.me/?text=" + encodeURIComponent(p.title.$t + "\n" + location.href);
+      add(p.title.$t, content(p), share);
+    } else nodes.push(posts ? make("p", "Post not found.") : wait(posts));
   } else {
     const label = decodeURIComponent(hash.slice(6)), grid = make("div", "", "grid");
     grid.append(...(posts || []).filter(p => labelsOf(p).includes(label)).map(card));
@@ -190,6 +198,7 @@ const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 8
 ["verse", "prayer", "encouragement"].forEach((id, i) => $(id).textContent = DAILY[day % DAILY.length][i]);
 
 
+$("search").oninput = lists;
 $("more").onclick = () => { shown += 6; lists(); };
 $("year").textContent = new Date().getFullYear();
 addEventListener("hashchange", route);
