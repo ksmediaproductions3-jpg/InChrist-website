@@ -67,6 +67,7 @@ footer{background:var(--navy);color:#dbe2ee;text-align:center;padding:36px 22px}
 <div id="view" class="wrap read view" hidden></div>
 </main>
 <footer><p>Christ in you, the hope of glory. Colossians 1:27</p><p><small>Daily and banner Scripture taken from the New King James Version®. Copyright © 1982 by Thomas Nelson. Used by permission. All rights reserved.</small></p><p>© <span id="year"></span> InChrist</p></footer>
+<script src="daily.js"></script>
 <script>
 const BLOG = "https://inchristsudhakar.blogspot.com";
 const $ = id => document.getElementById(id);
@@ -184,19 +185,9 @@ function route() {
   scrollTo(0, 0);
 }
 
-// Daily word: changes by itself each day. Edit these lines any time.
-const DAILY = [
-["“…as He is, so are we in this world.” 1 John 4:17 (NKJV)","Father, thank You that I am in Christ. Help me live from that today. Amen.","You don’t have to earn today what Jesus has already given you."],
-["“There is therefore now no condemnation to those who are in Christ Jesus…” Romans 8:1 (NKJV)","Father, I receive Your forgiveness and come to You without fear. Amen.","Your past doesn’t name you. You are in Christ."],
-["“…And by His stripes we are healed.” Isaiah 53:5 (NKJV)","Lord Jesus, I trust Your finished work over my body and mind. Amen.","Bring your need to Him. He cares about all of you."],
-["“Therefore, if anyone is in Christ, he is a new creation…” 2 Corinthians 5:17 (NKJV)","Father, renew my mind to see myself as You see me. Amen.","You are new. Let your thoughts catch up with that truth."],
-["“The LORD is my shepherd; I shall not want.” Psalm 23:1 (NKJV)","Shepherd, lead me today. I rest in Your care. Amen.","You are not walking into today alone."],
-["“I can do all things through Christ who strengthens me.” Philippians 4:13 (NKJV)","Lord, be my strength in all that today brings. Amen.","His strength is enough for the next step."],
-["“We love Him because He first loved us.” 1 John 4:19 (NKJV)","Father, let Your love fill my heart and reach others through me. Amen.","You are loved first, before you do anything."]
-];
-const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
-["verse", "prayer", "encouragement"].forEach((id, i) => $(id).textContent = DAILY[day % DAILY.length][i]);
-
+// Today's words come from daily.js (first entry is Sunday)
+const today = typeof DAILY === "undefined" ? null : DAILY[new Date().getDay()];
+["verse", "prayer", "encouragement"].forEach(id => $(id).textContent = today?.[id] || "Coming soon.");
 
 $("search").oninput = lists;
 $("more").onclick = () => { shown += 6; lists(); };
