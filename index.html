@@ -197,7 +197,10 @@ function route() {
     if (p) {
       const share = make("a", "Share on WhatsApp", "btn");
       share.href = "https://wa.me/?text=" + encodeURIComponent(p.title.$t + "\n" + location.href);
-      add(p.title.$t, content(p), share);
+      const pray = make("a", "Send a prayer request", "chip");
+      pray.href = "mailto:sudhakarkotha65@gmail.com?subject=" + encodeURIComponent("Prayer request") + "&body=" + encodeURIComponent("I was reading: " + p.title.$t + "\n\nPlease pray with me for: ");
+      pray.style.marginLeft = "10px";
+      add(p.title.$t, content(p), share, pray);
     } else nodes.push(posts ? make("p", "Post not found.") : wait(posts));
   } else {
     const label = decodeURIComponent(hash.slice(6)), grid = make("div", "", "grid");
